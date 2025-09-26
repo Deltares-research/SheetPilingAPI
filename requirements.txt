@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+boto3
+botocore
+requests
+aiohttp
+python-dotenv
+pytest
+pytest-asyncio
+httpx
