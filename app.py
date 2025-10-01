@@ -3,10 +3,12 @@ from botocore.client import Config
 from fastapi import FastAPI, UploadFile, Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.responses import StreamingResponse
+from keepercommander.__main__ import get_params_from_config
+from keepercommander import cli
+import pyperclip
 from pathlib import Path
 import subprocess
 import io
-import os
 import uvicorn
 
 #TODO run from geolib??
@@ -19,7 +21,12 @@ with open("credentials_S3.json") as f:
     bucket_name = creds["bucket"]
 
 # API Key configuration
-API_KEY = os.getenv("API_KEY", "TestingSheet!15!")  # Change this!
+# Initialize Keeper
+my_params = get_params_from_config("config.json")
+# Fetch your API key secret (replace with your Keeper record UID)
+cli.do_command(my_params, "clipboard-copy kPi68z8Dlk8P-9sTmA8TJA")
+# paste it here
+API_KEY = pyperclip.paste()
 security = HTTPBearer()
 
 def verify_api_key(credentials: HTTPAuthorizationCredentials = Depends(security)):
@@ -160,4 +167,4 @@ def get_result(job_id: str, api_key: str = Depends(verify_api_key)):
         return {"status": "error", "message": str(e)}
 
 if __name__ == "__main__":
-    uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("app:app", host="0.0.0.0", port=8080, reload=True)
